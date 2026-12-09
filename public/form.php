@@ -137,16 +137,17 @@ portal_announcement();
         <?php endforeach; ?>
         <section id="documents" class="panel form-panel" aria-labelledby="documents-title">
             <h2 id="documents-title"><?= icon('cloud-arrow-up') ?> <?= e(l($sections['documents'][1])) ?></h2>
-            <p class="section-copy"><?= e(tr('Upload PDF, JPG or PNG files up to 8 MB each. Attach the FTA document if available.',
-                'ارفع ملفات PDF أو JPG أو PNG بحجم لا يتجاوز 8 ميغابايت لكل ملف. أرفق مستند الهيئة الاتحادية للضرائب إذا كان متاحاً.')) ?></p>
+            <p class="section-copy"><?= e(tr('All supporting documents are optional. If you attach any, use PDF, JPG or PNG files up to 8 MB each.',
+                'جميع المستندات الداعمة اختيارية. إذا أرفقت أي مستند، فاستخدم ملفات PDF أو JPG أو PNG بحجم لا يتجاوز 8 ميغابايت لكل ملف.')) ?></p>
             <?php if ($errors !== []): ?>
-                <p class="section-copy"><?= e(tr('Select your files again before resubmitting.', 'يرجى اختيار ملفاتك مرة أخرى قبل إعادة الإرسال.')) ?></p>
+                <p class="section-copy"><?= e(tr('If you selected files, select them again before resubmitting.',
+                    'إذا اخترت ملفات، فأعد اختيارها قبل إعادة الإرسال.')) ?></p>
             <?php endif; ?>
-            <noscript><p class="section-copy"><?= e(tr('Enter the TRN and attach the VAT certificate if VAT registered. Enter the TIN if registered for e-invoicing.',
-                'أدخل رقم التسجيل وأرفق شهادة الضريبة إذا كنت مسجلاً في ضريبة القيمة المضافة. أدخل رقم التعريف إذا كنت مسجلاً في الفوترة الإلكترونية.')) ?></p></noscript>
+            <noscript><p class="section-copy"><?= e(tr('Enter the TRN if VAT registered. Enter the TIN if registered for e-invoicing.',
+                'أدخل رقم التسجيل الضريبي إذا كنت مسجلاً في ضريبة القيمة المضافة. أدخل رقم التعريف الضريبي إذا كنت مسجلاً في الفوترة الإلكترونية.')) ?></p></noscript>
             <div class="field-grid">
                 <?php foreach (document_labels() as $id => $label) {
-                    field_control($id, [$label, 'file', 0, $id !== 'fta_doc'], [], $errors, condition_for($id));
+                    field_control($id, [$label, 'file', 0, false], [], $errors, condition_for($id));
                 } ?>
             </div>
         </section>

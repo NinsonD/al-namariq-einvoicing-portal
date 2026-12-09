@@ -81,9 +81,6 @@ function validate_uploads(array $values): array
         $file = $_FILES[$key] ?? null;
         $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
         if ($error === UPLOAD_ERR_NO_FILE) {
-            if ($key !== 'fta_doc') {
-                $errors[$key] = tr('Attach the applicable document.', 'يرجى إرفاق المستند المطلوب.');
-            }
             continue;
         }
         if ($error !== UPLOAD_ERR_OK || !is_string($file['tmp_name']) || !is_string($file['name'])
@@ -111,7 +108,7 @@ function validate_uploads(array $values): array
 function save_submission(string $type, string $key, array $values, array $documents): string
 {
     $reference = 'AN-' . strtoupper(bin2hex(random_bytes(8)));
-    $directory = private_directory();
+    $directory = $documents === [] ? null : private_directory();
     $saved = [];
     $pdo = db();
     $pdo->beginTransaction();
