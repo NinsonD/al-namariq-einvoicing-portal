@@ -53,9 +53,10 @@ if (is_post()) {
     }
 }
 
-$heading = $type === 'customer'
-    ? tr('Customer information form', 'نموذج بيانات العملاء')
-    : tr('Supplier information form', 'نموذج بيانات الموردين');
+$choices = partner_form_choices();
+$choice = $choices[$type];
+$otherType = $type === 'customer' ? 'supplier' : 'customer';
+$heading = $choice['title'];
 $sections = [
     'business' => ['building', ['Business information', 'بيانات المنشأة']],
     'tax' => ['file-earmark-text', ['VAT and e-invoicing', 'ضريبة القيمة المضافة والفوترة الإلكترونية']],
@@ -73,11 +74,17 @@ $definitions = fields();
 page_start($heading, false, $path);
 portal_announcement();
 ?>
-<div class="page-intro">
+<div class="page-intro partner-intro partner-<?= $type ?>">
     <div class="container shell">
-        <a class="back-link" href="/"><?= icon(tr('arrow-left', 'arrow-right')) ?> <?= e(tr('All forms', 'جميع النماذج')) ?></a>
-        <h1><?= e($heading) ?></h1>
-        <p><?= e(tr('Enter the details shown on your official registration documents.', 'أدخل البيانات كما تظهر في مستندات التسجيل الرسمية.')) ?></p>
+        <div class="partner-intro-nav">
+            <a class="back-link" href="/#choose"><?= icon(tr('arrow-left', 'arrow-right')) ?> <?= e(tr('All forms', 'جميع النماذج')) ?></a>
+            <a class="partner-switch" href="/form.php?type=<?= $otherType ?>"><?= e($choices[$otherType]['open']) ?> <?= icon(tr('arrow-right', 'arrow-left')) ?></a>
+        </div>
+        <div class="choice-heading">
+            <span class="icon-tile"><?= icon($choice['icon']) ?></span>
+            <h1><?= e($heading) ?></h1>
+        </div>
+        <p><?= e($choice['description']) ?></p>
     </div>
 </div>
 <div class="container shell form-layout">
@@ -97,11 +104,12 @@ portal_announcement();
             </div>
         </details>
     </aside>
-    <form method="post" action="<?= e($path) ?>" enctype="multipart/form-data" class="partner-form" data-partner-form>
+    <form method="post" action="<?= e($path) ?>" enctype="multipart/form-data" class="partner-form partner-<?= $type ?>" data-partner-form>
         <?= csrf_input() ?>
         <input type="hidden" name="request_key" value="<?= e($key) ?>">
         <input type="hidden" name="lang" value="<?= e(lang()) ?>">
         <?php error_summary($errors); ?>
+        <p class="form-instructions"><?= e(tr('Enter the details shown on your official registration documents.', 'أدخل البيانات كما تظهر في مستندات التسجيل الرسمية.')) ?></p>
         <p class="required-note"><span class="required">*</span> <?= e(tr('Required fields', 'حقول إلزامية')) ?></p>
         <?php foreach (groups() as $group => $keys): ?>
         <section id="<?= $group ?>" class="panel form-panel" aria-labelledby="<?= $group ?>-title">
@@ -144,7 +152,7 @@ portal_announcement();
         </section>
         <div class="submit-panel">
             <p><?= icon('shield-check') ?> <?= e(tr('Your submission goes to the Al Namariq Accounts team for review.', 'يُرسل طلبك إلى قسم الحسابات لدى النماريق للمراجعة.')) ?></p>
-            <button class="btn btn-accent" type="submit"><?= e(tr('Submit information', 'إرسال البيانات')) ?> <?= icon(tr('arrow-right', 'arrow-left')) ?></button>
+            <button class="btn partner-submit" type="submit"><?= e($choice['submit']) ?> <?= icon(tr('arrow-right', 'arrow-left')) ?></button>
         </div>
     </form>
 </div>

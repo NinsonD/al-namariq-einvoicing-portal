@@ -14,7 +14,6 @@ portal_announcement();
             <h1><?= e(tr('E-invoicing information collection', 'جمع بيانات الفوترة الإلكترونية')) ?></h1>
             <p><?= e(tr('Submit your company details and supporting documents so Al Namariq Group can update your billing records.',
                 'أرسل بيانات شركتك والمستندات الداعمة لتتمكن مجموعة النماريق من تحديث سجلات الفوترة الخاصة بك.')) ?></p>
-            <a class="btn hero-button" href="#choose"><?= e(tr('Choose your form', 'اختر نموذجك')) ?> <?= icon(tr('arrow-right', 'arrow-left')) ?></a>
         </div>
         <div class="hero-art" aria-hidden="true">
             <div class="art-orbit"></div>
@@ -30,17 +29,18 @@ portal_announcement();
 </section>
 <div class="container shell landing-content">
     <section id="choose" class="choice-section" aria-labelledby="choose-title">
-        <h2 id="choose-title"><?= e(tr('Choose your form', 'اختر نموذجك')) ?></h2>
+        <h2 id="choose-title"><?= e(tr('How does your company work with Al Namariq?', 'كيف تتعامل شركتك مع النماريق؟')) ?></h2>
         <div class="row g-3 g-lg-4">
-            <?php foreach ([
-                'customer' => ['people', ['Customer form', 'نموذج العملاء'], ['For customers who purchase from Al Namariq Group.', 'للعملاء الذين يشترون من مجموعة النماريق.']],
-                'supplier' => ['truck', ['Supplier form', 'نموذج الموردين'], ['For suppliers who provide goods or services to Al Namariq Group.', 'للموردين الذين يقدمون السلع أو الخدمات لمجموعة النماريق.']],
-            ] as $type => [$glyph, $heading, $description]): ?>
+            <?php foreach (partner_form_choices() as $type => $choice): ?>
             <div class="col-md-6">
-                <a class="choice-card" href="/form.php?type=<?= $type ?>">
-                    <span class="icon-tile"><?= icon($glyph) ?></span>
-                    <span class="choice-text"><strong><?= e(l($heading)) ?></strong><span><?= e(l($description)) ?></span></span>
-                    <span class="choice-arrow"><?= icon(tr('arrow-right', 'arrow-left')) ?></span>
+                <a class="choice-card partner-<?= $type ?>" href="/form.php?type=<?= $type ?>"
+                    aria-labelledby="<?= $type ?>-action" aria-describedby="<?= $type ?>-description">
+                    <div class="choice-heading">
+                        <span class="icon-tile"><?= icon($choice['icon']) ?></span>
+                        <h3><?= e($choice['title']) ?></h3>
+                    </div>
+                    <p id="<?= $type ?>-description"><?= e($choice['description']) ?></p>
+                    <span class="choice-action" id="<?= $type ?>-action"><?= e($choice['open']) ?> <?= icon(tr('arrow-right', 'arrow-left')) ?></span>
                 </a>
             </div>
             <?php endforeach; ?>

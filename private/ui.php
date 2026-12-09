@@ -26,6 +26,28 @@ function icon(string $name): string
     return '<span class="bi bi-' . e($name) . '" aria-hidden="true"></span>';
 }
 
+function partner_form_choices(): array
+{
+    return [
+        'customer' => [
+            'icon' => 'people',
+            'title' => tr('Customer form', 'نموذج العميل'),
+            'description' => tr('Use this form if your company buys from Al Namariq Group.',
+                'استخدم هذا النموذج إذا كانت شركتك تشتري من مجموعة النماريق.'),
+            'open' => tr('Open customer form', 'فتح نموذج العميل'),
+            'submit' => tr('Submit customer information', 'إرسال بيانات العميل'),
+        ],
+        'supplier' => [
+            'icon' => 'truck',
+            'title' => tr('Supplier form', 'نموذج المورد'),
+            'description' => tr('Use this form if your company sells goods or provides services to Al Namariq Group.',
+                'استخدم هذا النموذج إذا كانت شركتك تبيع بضائع أو تقدم خدمات لمجموعة النماريق.'),
+            'open' => tr('Open supplier form', 'فتح نموذج المورد'),
+            'submit' => tr('Submit supplier information', 'إرسال بيانات المورد'),
+        ],
+    ];
+}
+
 function account_link(): string
 {
     return '<a class="footer-link" href="/admin/">' . icon('lock') . ' ' . e(tr('Accounts sign-in', 'دخول قسم الحسابات')) . '</a>';
@@ -71,7 +93,7 @@ function page_start(string $title, bool $admin = false, string $page = '/'): voi
     <title><?= e($title) ?> | <?= e(tr('Al Namariq Group', 'مجموعة النماريق')) ?></title>
     <link rel="icon" type="image/png" href="/assets/al-namariq.png">
     <link rel="stylesheet" href="/assets/<?= $bootstrap ?>">
-    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/site.css?v=2">
     <script src="/assets/site.js" defer></script>
 </head>
 <body>
