@@ -1,0 +1,5 @@
+.env
+/private/config.php
+/private/uploads/
+/admin-account.sql
+*.log
